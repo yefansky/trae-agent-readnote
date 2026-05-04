@@ -142,13 +142,13 @@ tool_categories = {
 
 ```mermaid
 flowchart LR
-    A[开始] --> B[思考下一步]
-    B --> C{需要工具?}
-    C -->|是| D[调用工具]
-    D --> E[获取结果]
+    A["开始"] --> B["思考下一步"]
+    B --> C{"需要工具?"}
+    C -->|是| D["调用工具"]
+    D --> E["获取结果"]
     E --> B
-    C -->|否| F[输出结果]
-    F --> G[结束]
+    C -->|否| F["输出结果"]
+    F --> G["结束"]
 ```
 
 ### 3.4 关键数据结构
@@ -181,43 +181,43 @@ classDiagram
 ```mermaid
 graph TB
     subgraph "用户界面层"
-        CLI[CLI命令行]
-        Interactive[交互模式]
+        CLI["CLI命令行"]
+        Interactive["交互模式"]
     end
 
     subgraph "核心代理层"
-        Agent[Agent调度器]
-        BaseAgent[BaseAgent基类]
-        TraeAgent[TraeAgent实现]
+        Agent["Agent调度器"]
+        BaseAgent["BaseAgent基类"]
+        TraeAgent["TraeAgent实现"]
     end
 
     subgraph "工具系统"
-        Tools[工具注册表]
-        Bash[BashTool]
-        Edit[TextEditorTool]
-        JSON[JSONEditTool]
-        Thinking[SequentialThinkingTool]
-        TaskDone[TaskDoneTool]
+        Tools["工具注册表"]
+        Bash["BashTool"]
+        Edit["TextEditorTool"]
+        JSON["JSONEditTool"]
+        Thinking["SequentialThinkingTool"]
+        TaskDone["TaskDoneTool"]
     end
 
     subgraph "LLM客户端层"
-        LLMClient[LLMClient]
-        OpenAI[OpenAIClient]
-        Anthropic[AnthropicClient]
-        Google[GoogleClient]
-        Others[其他提供商]
+        LLMClient["LLMClient"]
+        OpenAI["OpenAIClient"]
+        Anthropic["AnthropicClient"]
+        Google["GoogleClient"]
+        Others["其他提供商"]
     end
 
     subgraph "工具执行层"
-        ToolExecutor[ToolExecutor]
-        DockerExecutor[DockerToolExecutor]
+        ToolExecutor["ToolExecutor"]
+        DockerExecutor["DockerToolExecutor"]
     end
 
     subgraph "辅助系统"
-        Config[配置系统]
-        Trajectory[轨迹记录]
-        Console[控制台输出]
-        MCP[MCP客户端]
+        Config["配置系统"]
+        Trajectory["轨迹记录"]
+        Console["控制台输出"]
+        MCP["MCP客户端"]
     end
 
     CLI --> Agent
@@ -975,27 +975,27 @@ classDiagram
 
 ```mermaid
 flowchart TD
-    A[execute(arguments)] --> B{解析命令}
-    B -->|view| C[validate_path]
+    A["execute(arguments)"] --> B{"解析命令"}
+    B -->|view| C["validate_path"]
     B -->|create| C
     B -->|str_replace| C
     B -->|insert| C
     
-    C --> D{验证结果}
-    D -->|失败| E[返回ToolExecResult.error]
-    D -->|成功| F{分发命令}
+    C --> D{"验证结果"}
+    D -->|失败| E["返回ToolExecResult.error"]
+    D -->|成功| F{"分发命令"}
     
-    F -->|view| G[_view_handler]
-    F -->|create| H[_create_handler]
-    F -->|str_replace| I[_str_replace_handler]
-    F -->|insert| J[_insert_handler]
+    F -->|view| G["_view_handler"]
+    F -->|create| H["_create_handler"]
+    F -->|str_replace| I["_str_replace_handler"]
+    F -->|insert| J["_insert_handler"]
     
-    G --> K[read_file]
-    H --> L[write_file]
-    I --> M[str_replace]
-    J --> N[_insert]
+    G --> K["read_file"]
+    H --> L["write_file"]
+    I --> M["str_replace"]
+    J --> N["_insert"]
     
-    K --> O[返回ToolExecResult.output]
+    K --> O["返回ToolExecResult.output"]
     L --> O
     M --> O
     N --> O
@@ -1120,45 +1120,45 @@ classDiagram
 
 ```mermaid
 flowchart TD
-    A[execute(arguments)] --> B{解析操作类型}
-    B -->|view| C[_view_json]
-    B -->|set| D[_set_json_value]
-    B -->|add| E[_add_json_value]
-    B -->|remove| F[_remove_json_value]
+    A["execute(arguments)"] --> B{"解析操作类型"}
+    B -->|view| C["_view_json"]
+    B -->|set| D["_set_json_value"]
+    B -->|add| E["_add_json_value"]
+    B -->|remove| F["_remove_json_value"]
     
-    C --> G[_load_json_file]
+    C --> G["_load_json_file"]
     D --> G
     E --> G
     F --> G
     
-    G --> H{文件是否存在}
-    H -->|否| I[返回错误]
-    H -->|是| J[JSON解析]
+    G --> H{"文件是否存在"}
+    H -->|否| I["返回错误"]
+    H -->|是| J["JSON解析"]
     
-    J --> K{解析成功?}
-    K -->|否| L[返回JSONDecodeError]
-    K -->|是| M{执行具体操作}
+    J --> K{"解析成功?"}
+    K -->|否| L["返回JSONDecodeError"]
+    K -->|是| M{"执行具体操作"}
     
-    M -->|view| N[_parse_jsonpath]
+    M -->|view| N["_parse_jsonpath"]
     M -->|set| N
     M -->|add| N
     M -->|remove| N
     
-    N --> O{路径有效?}
-    O -->|否| P[返回路径错误]
-    O -->|是| Q[执行操作]
+    N --> O{"路径有效?"}
+    O -->|否| P["返回路径错误"]
+    O -->|是| Q["执行操作"]
     
-    Q -->|view| R[find匹配]
-    Q -->|set| S[update更新]
-    Q -->|add| T[insert添加]
-    Q -->|remove| U[delete删除]
+    Q -->|view| R["find匹配"]
+    Q -->|set| S["update更新"]
+    Q -->|add| T["insert添加"]
+    Q -->|remove| U["delete删除"]
     
-    R --> V[_save_json_file]
+    R --> V["_save_json_file"]
     S --> V
     T --> V
     U --> V
     
-    V --> W[返回ToolExecResult]
+    V --> W["返回ToolExecResult"]
 ```
 
 **支持的操作体系**：
